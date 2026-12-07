@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mechanics of Materials project on machine-learning prediction of compressed earth block strength.">
+<title>Earth Block Strength · Phase 2 Results</title>
+<link rel="stylesheet" href="styles.css">
+<script src="results.js" defer></script>
+<script src="dashboard.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap nav"><a class="brand" href="#top">CEB Strength Study</a><nav aria-label="Page sections"><a href="#results">Results</a><a href="#interpretation">Interpretation</a><a href="#data">Data</a></nav></div></header>
+<main id="top">
+<section class="hero"><div class="wrap hero-grid">
+<div><p class="eyebrow">Mechanics of Materials · Phase 2</p><h1>How well can we predict earth block strength?</h1><p class="intro">Five regression models compared on published compressed stabilized earth block measurements. The study-held-out results show how each model performed on experiments it had never seen.</p><a class="button" href="#results">Explore the results</a></div>
+<div class="hero-metrics"><div><strong id="total">–</strong><span>Curated observations</span></div><div><strong id="verified">–</strong><span>Verified at 28 days</span></div><div><strong id="studies">–</strong><span>Study references</span></div></div>
+</div></section>
+<div class="wrap">
+<section id="results">
+<p class="eyebrow">Model evaluation</p><h2>Compare validation protocols</h2>
+<div class="controls" aria-label="Validation protocol">
+<button type="button" data-key="group" aria-pressed="true">Mixed age · Study holdout</button>
+<button type="button" data-key="age28" aria-pressed="false">28 days · Leave one study out</button>
+<button type="button" data-key="record" aria-pressed="false">Mixed age · Random split</button>
+</div>
+<div class="callout" id="protocol-description" aria-live="polite"></div>
+<div class="results-grid">
+<article class="panel"><h3>Model error</h3><p id="chart-note" class="muted"></p><div id="bars" class="bars"></div><p id="baseline" class="baseline"></p></article>
+<article class="panel"><h3>Scorecard</h3><div class="table-scroll"><table><thead><tr><th scope="col">Model</th><th scope="col">R²</th><th scope="col">RMSE</th><th scope="col">MAE</th></tr></thead><tbody id="metrics"></tbody></table></div><p class="muted">RMSE and MAE in MPa. R² can be negative when prediction error exceeds that of a constant equal to the evaluation set mean.</p></article>
+</div>
+<details class="panel" id="cv-detail"><summary>View training cross-validation results</summary>
+<div class="table-scroll"><table><thead><tr><th scope="col">Model</th><th scope="col">R²</th><th scope="col">RMSE (MPa)</th><th scope="col">MAE (MPa)</th></tr></thead><tbody id="cv-metrics"></tbody></table></div>
+<p class="muted">Mean ± standard deviation across five training folds.</p></details>
+<figure class="panel diagnostics"><img id="diagnostics" alt="Measured-versus-predicted and residual scatter plots"><figcaption id="diagnostics-caption"></figcaption></figure>
+</section>
+<section id="interpretation">
+<p class="eyebrow">Model interpretation</p><h2>What drove the predictions?</h2>
+<p id="shap-context" class="section-text"></p>
+<div class="results-grid">
+<article class="panel"><h3>Global feature influence</h3><p class="muted">Mean absolute SHAP values across held-out mixed-age studies.</p><div id="shap-bars" class="bars"></div></article>
+<article class="panel"><h3>One held-out prediction</h3><p id="local-note" class="muted"></p><div class="table-scroll"><table><thead><tr><th scope="col">Feature</th><th scope="col">Contribution (MPa)</th></tr></thead><tbody id="local-results"></tbody></table></div></article>
+</div>
+<details class="panel"><summary>View feature correlations</summary><figure class="correlation"><img src="assets/correlation_heatmap.png" loading="lazy" alt="Heatmap of pairwise Pearson correlations between the eight predictors and compressive strength"><figcaption>Mixed-age observations, using available pairs. Correlation and SHAP describe associations and model behavior.</figcaption></figure></details>
+</section>
+<section id="data">
+<p class="eyebrow">Data &amp; methods</p><h2>Trace the reported results</h2>
+<div class="results-grid">
+<article class="panel"><h3>Validation and limitations</h3><p>The two mixed-age evaluations tune models by five-fold validation RMSE within the training data. The 28-day experiment uses fixed settings and pools predictions from six held-out study folds. Median imputation is estimated inside each training fold.</p><p id="data-limits"></p><p>The study-grouped split uses the numbered source references. Mixes from the same reference stay together. The target for Phase 2 was R² above 0.85. Some neural network fits reached their iteration limit.</p></article>
+<article class="panel"><h3>Downloads</h3><ul class="download-list">
+<li><a href="assets/metrics.csv" download>Benchmark metrics</a></li>
+<li><a href="assets/predictions.csv" download>Row-level predictions and residuals</a></li>
+<li><a href="assets/28day_study_errors.csv" download>28-day errors by study</a></li>
+<li><a href="assets/ceb_dataset.csv" download>Curated dataset</a></li>
+<li><a href="assets/ceb_28day_verified.csv" download>Verified 28-day subset</a></li>
+<li><a href="assets/curation_audit.csv" download>Curation audit</a></li>
+<li><a href="assets/model_comparison.png" download>Model comparison figure</a></li>
+</ul></article>
+</div>
+</section>
+</div>
+</main>
+<footer><div class="wrap"><span>CEB Strength Study · Mechanics of Materials</span><a href="https://data.mendeley.com/datasets/kvv4bjwrxr/1">Source dataset · Mendeley Data</a></div></footer>
+</body>
+</html>
